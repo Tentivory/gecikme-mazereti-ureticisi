@@ -1,0 +1,20 @@
+name: Mazeret Üretici Testi
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-mazeret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Mazeret üret (otomatik)
+        run: |
+          echo "15" | python mazeret_ureticisi.py || true
+          echo "Bu workflow da biraz gecikti ama mazereti var."
